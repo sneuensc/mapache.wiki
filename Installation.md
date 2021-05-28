@@ -1,6 +1,6 @@
 # Welcome to the mapache wiki!
 
-## Software requirements:
+## Software requirements
 * snakemake = 6.4.1
 * adapterremoval = 2.3.2
 * bwa = 0.7.17
@@ -38,7 +38,7 @@
 
 ## Create conda environment for mapache
 
-1. create new conda environment containing mamba:
+1. create new conda environment containing mamba
 ```
      conda install -n base-mamba -c conda-forge mamba
 ```
