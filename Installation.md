@@ -1,5 +1,3 @@
-# Welcome to the mapache wiki!
-
 ## Software requirements
 * snakemake = 6.4.1
 * adapterremoval = 2.3.2
