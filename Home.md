@@ -1,4 +1,4 @@
-Welcome to the mapache wiki!
+# Welcome to the MAPache wiki!
 
 
 ## Table of content
