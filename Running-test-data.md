@@ -17,7 +17,7 @@
     sankemake --profile wally2
 ```
 
-## running it on a SLURM clsuter with rule based conda environments and modules
+* running it on a SLURM clsuter with rule based conda environments and modules
 ```
     snakemake --use-conda --use-envmodules --profile wally2
 ```
