@@ -1,9 +1,3 @@
-## Installing mapache
-```
-    git clone https://github.com/sneuensc/mapache.git
-    cd mapache
-```
-
 ## Running test
 * running it locally with conda environment
 ```
