@@ -52,4 +52,9 @@
      mamba env create -n mapache --file mapache-env.yaml
 ```
 
+## Installing mapache
+```
+    git clone https://github.com/sneuensc/mapache.git
+    cd mapache
+```
 
