@@ -38,7 +38,7 @@
 
 1. create new conda environment containing mamba
 ```
-     conda install -n base-mamba -c conda-forge mamba
+     conda create -n base-mamba -c conda-forge mamba
 ```
 2. install conda environment for mapache
 * activate mamba environment
