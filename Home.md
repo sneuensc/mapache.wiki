@@ -12,14 +12,15 @@ Requirements:
  * $ module load gcc miniconda3
  * $ conda init bash # when asked for password ignore it (ctrl-c)
  * configure conda:
-echo "pkgs_dirs:" > ~/.condarc `
-  `echo " - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/pkgs" >> > ~/.condarc ## adapt the path`
-  `echo "envs_dirs:" >> > ~/.condarc `
-  `echo "  - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/envs" >> > ~/.condarc  ## adapt the path`
-  `echo "channels:" >> > ~/.condarc `
-  `echo "  - conda-forge" >> > ~/.condarc `
-  `echo "  - bioconda" >> > ~/.condarc `
-  `echo "  - defaults " >> > ~/.condarc `
+
+    echo "pkgs_dirs:" > ~/.condarc
+    echo " - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/pkgs" >> > ~/.condarc ## adapt the path
+    echo "envs_dirs:" >> > ~/.condarc
+    echo "  - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/envs" >> > ~/.condarc  ## adapt the path
+    echo "channels:" >> > ~/.condarc
+    echo "  - conda-forge" >> > ~/.condarc
+    echo "  - bioconda" >> > ~/.condarc
+    echo "  - defaults " >> > ~/.condarc>
 
 ## activate snakemake
 
