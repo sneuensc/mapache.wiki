@@ -45,14 +45,13 @@
 ```
      conda activate base-mamba
 ```
-* create mapache environment
-```
-     mamba env create -n mapache --file mapache-env.yaml
-```
+
 
 ## Installing mapache
 ```
     git clone https://github.com/sneuensc/mapache.git
     cd mapache
+
+    mamba env create -n mapache --file mapache-env.yaml
 ```
 
