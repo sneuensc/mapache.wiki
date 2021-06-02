@@ -25,7 +25,7 @@
  * configure conda
 ```
      echo "pkgs_dirs:" > ~/.condarc
-     echo " - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/pkgs" >>  ~/.condarc ## adapt the path
+     echo "  - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/pkgs" >>  ~/.condarc ## adapt the path
      echo "envs_dirs:" >>  ~/.condarc
      echo "  - /work/FAC/FBM/DBC/amalaspi/popgen/sneuensc/conda/envs" >>  ~/.condarc  ## adapt the path
      echo "channels:" >>  ~/.condarc
