@@ -16,7 +16,8 @@
 
 ## Getting started on Curnagl (UNIL cluster):
 1. get access to curnagl ([How to connect](https://wiki.unil.ch/ci/books/service-de-calcul-haute-performance-%28hpc%29/page/curnagl#bkmrk-how-to-connect))
-2. get started with conda ([How to](https://wiki.unil.ch/ci/books/service-de-calcul-haute-performance-%28hpc%29/page/using-conda-and-anaconda))
+2. get started with conda \
+The commands below are enough to set conda up. In case of, the entire DCSR documentation is here ([How to](https://wiki.unil.ch/ci/books/service-de-calcul-haute-performance-%28hpc%29/page/using-conda-and-anaconda)).
 * initialize conda
 ```
      module load gcc miniconda3
