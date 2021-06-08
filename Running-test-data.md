@@ -8,7 +8,7 @@
 * running it on a SLURM cluster
 ```
     conda activate mapache
-    sankemake --profile wally2
+    snakemake --profile wally2
 ```
 
 * running it on a SLURM cluster with rule based conda environments and modules
