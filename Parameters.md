@@ -67,20 +67,26 @@ mapping:
 ```
 
 
-**samtools_sort**
+### sorting
 
-Bam files are sorted.
+Parameters to define the sorting of the bam file.
 ```
-threads_sort:               number of threads [4]
+sorting:
+  threads: 4                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 10                                          ## runtime allocation for queuing system in minutes
 ```
 
 
-**samtools_filter**
+### filtering
 
 Bam files are filtered for mapping quality (quality is taken form the sample file. 
 Non-mapping reads and low-quality mappings are stored in a separate bam file (nothing is lost).
 ```
-threads_filter:             number of threads [4]
+filtering:
+  threads: 4                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 2                                           ## runtime allocation for queuing system in minutes
 ```
 
 
