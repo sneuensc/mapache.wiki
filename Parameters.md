@@ -1,20 +1,34 @@
 # Parameters
+## Introduction 
+The pipeline can be parameterized using a configuration file in the `yaml` format. Below the available parameters are described. As arguments the default values are shown. If a parameter does not appear in the configuration file the default argument is applied. A minimal configuration file must contain the following parameters (all other parameters have default values):
+```
+GENOME: 
+    hg19: 
+        fasta: path_to_reference/foo.fasta
+```
+ 
+## Available parameters
 
-*GENOME*
+### SAMPLES
+Specifies the location of the sample file. By default, it is at `config/samples.txt`
 
-Reference genome (one or multiple) to which the libraries are mapped. 'maleChr' and 'femaleChr' allow to specify the sex chromosomes (if applicable) to infer the sex. 'maleChr' is the 
 ```
 SAMPLES: config/samples.txt
 
+```
+###  GENOME
+
+Reference genome (one or multiple) to which the libraries are mapped. `femaleChr` and `maleChr` allow to specify the sex chromosomes (if applicable) to infer the sex. More generally the `femaleChr` is the homogametic sex, and the `maleChr` is the heterogametic sex. `fasta` may be an absolute or relative path.
+```
 GENOME: 
     hg19: 
-        fasta: /work/FAC/FBM/DBC/amalaspi/popgen/shared_ressources/reference_human/hs.build37.1/hs.build37.1.fa 
-        maleChr: "Y"
-        femaleChr: "X"
+        fasta: path_to_reference/foo.fasta
+        femaleChr: X
+        maleChr: Y
 ```
 
 
-**adapter_removal (optional)**
+### adapter_removal (optional)
 
 Run AdapterRemoval which allows to
 - remove adapters (default),
@@ -23,13 +37,16 @@ Run AdapterRemoval which allows to
 - collapse paired-end reads (parameter --collapse)
 
 ```
-run_adapter_removal:        should AdapterRemoval be run [True]
-adaptrem_params:            any additional parameter [--minlength 30]
-threads_adaptrem:           number of threads [4]
+adapter_removal: 
+  run: True                                         ## should AdapterRemoval be run
+  params: '--minlength 30 --trimns --trimqualities' ## parameters for AdapterRemoval
+  threads: 4                                        ## number of threads
+  mem: 4                                            ## memory allocation for queuing system in GB
+  time: 30                                          ## runtime allocation for queuing system in minutes
 ```
 
 
-**mapping**
+### mapping
 
 The following mappers are available (default bwa_aln)
 Available mappers:
@@ -38,12 +55,15 @@ Available mappers:
 - bowtie2
 
 ```
-mapper:                     which mapper to use [bwa_aln] (available: bwa_aln, bwa_mem, bowtie2)
-bwa_aln_params:             any additional parameter [-l 1024]
-bwa_samse_params:           any additional parameter [-n 3]
-bwa_mem_params:             any additional parameter []
-bowtie2_params:             any additional parameter []
-threads_mapping:            number of threads [4]
+mapping:
+  mapper: bwa_aln                                   ## mapper (available: bwa_aln, bwa_mem, bowtie2)
+  bwa_aln_params: '-l 1024'                         ## parameter for 'bwa aln'
+  bwa_samse_params: '-n 3'                          ## parameter for 'bwa samse' and 'bwa sampe'
+  bwa_mem_params: ''                                ## parameter for 'bwa mem'
+  bowtie2_params: ''                                ## parameter for 'bowtie2'
+  threads: 4                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 30                                          ## runtime allocation for queuing system in minutes
 ```
 
 
@@ -57,8 +77,8 @@ threads_sort:               number of threads [4]
 
 **samtools_filter**
 
-Bam files are filtered for mapping quality (qualiuty is taken formthe sample file. 
-Non-mapping reads and low quality mappings are stored in a separate bam file (nothing is lost).
+Bam files are filtered for mapping quality (quality is taken form the sample file. 
+Non-mapping reads and low-quality mappings are stored in a separate bam file (nothing is lost).
 ```
 threads_filter:             number of threads [4]
 ```
@@ -157,12 +177,12 @@ it is wise to increase the resource allocations iteratively for each trail:
 The following parameters may be used to specify the memory allocation. All allocations are in GB.
 ```
 ## memory allocation
-foo_mem:                    memory allocation in GB for the inital run (default 4)
+foo_mem:                    memory allocation in GB for the initial run (default 4)
 
 ## specifyint increment for memory allocation
 foo_mem_increment:          amount of memory to increase by each failure of the job (default same as foo_mem)
-memory_increment_ratio:     this is a global parameter and specifies the ratio of the inital memory allocation 'foo_mem' 
-                            to use as increment if the increment is not directly specifies with 'foo_mem_increment':
+memory_increment_ratio:     this is a global parameter and specifies the ratio of the initial memory allocation 'foo_mem' 
+                            to use as increment if the increment is not directly specifying with 'foo_mem_increment':
                             foo_mem_increment = memory_increment_ratio * foo_mem
                             set to 1: foo_mem_increment = foo_mem  (default)
                             set to 0: foo_mem_increment = 0        (no change)
@@ -173,11 +193,11 @@ memory_increment_ratio:     this is a global parameter and specifies the ratio o
 The following parameters may be used to specify the runtime allocation. All allocations are in hours.
 ```
 ## memory allocation
-foo_time:                   runtime allocation in hours for the inital run (default 12)
+foo_time:                   runtime allocation in hours for the initial run (default 12)
 
 ## specifyint increment for runtime allocation
 foo_time_increment:         runtime in hours to increase by each failure of the job (default same as foo_time)
-runtime_increment_ratio:    this is a global parameter and specifies the ratio of the inital runtime allocation 'foo_time' 
+runtime_increment_ratio:    this is a global parameter and specifies the ratio of the initial runtime allocation 'foo_time' 
                             to use as increment if the increment is not directly specifies with 'foo_time_increment':
                             foo_time_increment = runtime_increment_ratio * foo_time
                             set to 1: foo_time_increment = foo_time  (default)
