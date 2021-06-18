@@ -143,7 +143,7 @@ mapdamage:
 ```
 
 
-**realign and samtools_index (optional)**
+### realign (optional)**
 
 Index the bam file realing reads around indels
 ```
