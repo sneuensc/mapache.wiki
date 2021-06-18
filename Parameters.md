@@ -18,15 +18,27 @@ SAMPLES: config/samples.txt
 ```
 ###  GENOME
 
-Reference genome (one or multiple) to which the libraries are mapped. `femaleChr` and `maleChr` allow to specify the sex chromosomes (if applicable) to infer the sex. More generally the `femaleChr` is the homogametic sex, and the `maleChr` is the heterogametic sex. `fasta` may be an absolute or relative path.
+Reference genome (one or multiple) to which the libraries are mapped. `femaleChr` and `maleChr` allow to specify the sex chromosomes (if applicable) to infer the sex. `fasta` may be an absolute or relative path.
 ```
 GENOME: 
-    hg19: 
-        fasta: path_to_reference/foo.fasta
-        femaleChr: X
-        maleChr: Y
+  hg19:                                             ## prefix for the reference genome
+    fasta: path_to_reference/foo.fasta              ## reference genome
+    femaleChr: X                                    ## female chromosome name (homogametic sex)
+    maleChr: Y                                      ## male chromosome name (heterogametic sex)
 ```
 
+### indexing
+Reference genome(s) and bam files have to be indexed. If the indexes of the reference genome(s) are already present (next to the reference genome), then the indexes are not created, but the present indexes 'symlinked'.
+
+```
+indexing:
+  bwa_params: ''                                    ## parameters for 'bwa index'
+  bowtie2_params: ''                                ## parameters for 'bowtie2-build'
+  samtools_params: ''                               ## parameters for 'samtools faidx'
+  threads: 1                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 2                                           ## runtime allocation for queuing system in minutes
+```
 
 ### adapter_removal (optional)
 
@@ -80,8 +92,7 @@ sorting:
 
 ### filtering
 
-Bam files are filtered for mapping quality (quality is taken form the sample file. 
-Non-mapping reads and low-quality mappings are stored in a separate bam file (nothing is lost).
+Bam files are filtered for mapping quality (quality is taken form the sample file (column 'MAPQ'). Non-mapping reads and reads with a mapping qulaity below the threshold are stored in a separate bam file called 'low-quality'.
 ```
 filtering:
   threads: 4                                        ## number of threads
@@ -90,11 +101,17 @@ filtering:
 ```
 
 
-**merge_bam_fastq2library**
+### merging
+Merging of bam files happens twice:
+- fastq to library
+- library to sample
 
-Merge the fastq based bam files to the library level. If only a single bam file is present it is symlinked.
+Merging is done using <samtools> if multiple files have to be merged. If only a single bam file is present it is 'symlinked'.
 ```
-threads_merge: number of threads [4]
+merging:
+  threads: 4                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 2                                           ## runtime allocation for queuing system in minutes
 ```
 
 
