@@ -50,7 +50,7 @@ Run AdapterRemoval which allows to
 
 ```
 adapter_removal: 
-  run: True                                         ## should AdapterRemoval be run
+  run: True                                         ## should AdapterRemoval be run?
   params: '--minlength 30 --trimns --trimqualities' ## parameters for AdapterRemoval
   threads: 4                                        ## number of threads
   mem: 4                                            ## memory allocation for queuing system in GB
@@ -115,35 +115,31 @@ merging:
 ```
 
 
-**remove_duplicates (optional)**
+### remove_duplicates (optional)
 
 Remove duplicates or store them in a separate bam file.
 ```
-run_remove_duplicates:      should RemoveDuplicates be run [True] 
-rmdup_params:               any additional parameter [REMOVE_DUPLICATES=true]
-threads_rmdup:              number of threads [4]
-
-## to store the duplicates in a separate bam file:
-## in this case parameter 'rmdup_params' has NOT to be set to 'REMOVE_DUPLICATES=true'
-run_extract_duplicates:     True
-threads_extract_duplicates: 4
+markduplicates:
+  run: True                                         ## should MarkDuplicates be run?
+  keep_duplicates: False                            ## should the duplicates be stored in an exctra bam file? 
+                                                    ##   If this is desired, then the next parameter <params> should not 
+                                                    ##   contain 'REMOVE_DUPLICATES=true'.
+  params: 'REMOVE_DUPLICATES=true'                  ## parameters for markDuplicates
+  threads: 4                                        ## number of threads
+  mem: 16                                           ## memory allocation for queuing system in GB
+  time: 2                                           ## runtime allocation for queuing system in minutes
 ```
 
+### mapDamage_rescale (optional)
+Allows to rescale mapping quality based on the damage pattern. Please note that the inference of the damage pattern wihtout rescaling has to be defined under the parameter <stats> (see below).
 
-**mapDamage_stats and mapDamage_rescale (optional)**
-
-Compute deamination pattern (default) and rescale the bam file if desired (not done by default).
 ```
-run_mapDamage_rescale:      should the bam file be rescaled [False]
-mapDamage_params:           any additional parameter []
-```
-
-
-**merge_bam_library2sample**
-
-Merge the library based bam files to the sample level. If only a single one is present it is symlinked.
-```
-threads_merge:              number of threads [4] (same as for rule merge_bam_fastq2library)
+mapdamage:
+  run_rescale: False                                ## should the bam file be rescaled due to the damage pattern?
+  params: ''                                        ## paramters for mapDamage
+  threads: 1                                        ## number of threads (only single threaded)
+  mem: 8                                            ## memory allocation for queuing system in GB
+  time: 2                                           ## runtime allocation for queuing system in minutes
 ```
 
 
