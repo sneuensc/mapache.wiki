@@ -11,3 +11,4 @@
     * [Creating report](https://github.com/sneuensc/mapache/wiki/Running-test-data#creating-report)
     * [Creating DAG (directed acyclic graph)](https://github.com/sneuensc/mapache/wiki/Running-test-data#creating-dag-directed-acyclic-graph)
     * [Creating rule graph](https://github.com/sneuensc/mapache/wiki/Running-test-data#creating-rule-graph)
+3. Parameterizing the pipeline
