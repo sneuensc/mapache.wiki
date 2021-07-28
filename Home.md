@@ -22,5 +22,5 @@
     * [Removing duplicates](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Removing-duplicates)
     * [Rescaling damage](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Rescaling-damage)
     * [Realigning indels](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Realigning-indels)
-    * [Recomputing md flag](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Recomputing-md-flag)
+    * [Recomputing md flags](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Recomputing-md-flags)
 4. [Statistics](https://github.com/sneuensc/mapache/wiki/4.-Statistics)
