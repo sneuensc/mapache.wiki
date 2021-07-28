@@ -13,4 +13,5 @@
     * [Creating rule graph](https://github.com/sneuensc/mapache/wiki/2.-Running-test-data#creating-rule-graph)
 3. [Parameters](https://github.com/sneuensc/mapache/wiki/3.-Parameters)
     * [Reference genome](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Reference-genome)
+    * [Sample file](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Sample-file)
 4. [Statistics](https://github.com/sneuensc/mapache/wiki/4.-Statistics)
