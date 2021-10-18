@@ -16,6 +16,7 @@
     * [Sample file](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Sample-file)
     * [Indexing](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Indexing)
     * [Removing adapters](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Removing-adapters)
+    * [Subsampling](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Subsampling)
     * [Mapping](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Mapping)
     * [Sorting](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Sorting)
     * [Filtering](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Filtering)
