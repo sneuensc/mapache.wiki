@@ -25,3 +25,4 @@
     * [Realigning indels](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Realigning-indels)
     * [Recomputing md flags](https://github.com/sneuensc/mapache/wiki/3.-Parameters#Recomputing-md-flags)
 4. [Statistics](https://github.com/sneuensc/mapache/wiki/4.-Statistics)
+5. [FAQ](https://github.com/sneuensc/mapache/wiki/5.-FAQ)
