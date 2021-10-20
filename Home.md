@@ -102,8 +102,16 @@ Each time you launch mapache, the tables with statistics are updated. One of suc
 
 
 # Workflow
-[[images/rulegraph.png]]
+The image below shows a rulegraph for an example of the mapping pipeline, including the steps to get the mapping statistics.
+Each node is a "rule" or a step that needs to be executed. Rules are connected if the output of one rule is used as input of another rule, and the direction is indicated by the edges.
 
+
+Now let's have a look at some examples!
+
+[[images/rulegraph.png| ALT TEXT|width=700px]]
+
+As you might have noticed, some steps have to be run more than once (i.e., removing adapters for each FASTQ file). For the initial input table that we had, the directed acyclic graph with the rules to be run would look like [this](https://github.com/sneuensc/mapache/wiki/images/dag.png): [[images/dag.png| a dag]]
 
 
 # What's the thing with the raccoons, you might ask
+We have the same question.
