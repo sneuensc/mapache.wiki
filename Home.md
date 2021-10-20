@@ -102,7 +102,7 @@ Each time you launch mapache, the tables with statistics are updated. One of suc
 
 
 # Workflow
-
+[[images/rulegraph.png]]
 
 
 
