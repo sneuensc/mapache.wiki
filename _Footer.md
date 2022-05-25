@@ -1,1 +1,1 @@
-Welcome to Mapache's wiki! Got any question? Send an angry e-mail to samuel.neuenschwander@unil.ch.
+Welcome to Mapache's wiki! Got any question? Send an angry e-mail to Diana-Ivette.Cruz-Davalos@unil.ch.
