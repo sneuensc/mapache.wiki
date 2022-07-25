@@ -1,5 +1,5 @@
 
-<img src="https://github.com/sneuensc/mapache/blob/master/config/mapache_logo.png" width="500">
+<img src="images/mapache_logo.png" width="500">
 
 
 Welcome to the wiki page of mapache! 🦝 🎉 
