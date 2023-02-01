@@ -5,8 +5,11 @@
 Welcome to the wiki page of mapache! 🦝 🎉 
 
 [mapache](https://github.com/sneuensc/mapache) is a pipeline designed to map sequencing reads to one or more reference genomes. 
-
 Initially, the pipeline was aiming at mapping ancient DNA obtained from humans. Along the way, mapache has become a more general-purpose mapping pipeline.
+
+In this page, you will find some of the nomenclature used to map sequencing reads with mapache. We hope that the users get familiar with terms such as "sample", "library", "FASTQ" used in mapache. More precise definitions can be found [here](https://github.com/sneuensc/mapache/wiki/2.-Sample-file).
+
+If you are already familiar with these terms, you can try to [install and run the mapache tutorial.](https://github.com/sneuensc/mapache/wiki/4.-Tutorial:-Running-mapache) 
 
 If you are using mapache, please cite
 > Neuenschwander, Samuel, Diana I. Cruz Dávalos, Lucas Anchieri, Bárbara Sousa da Mota, Davide Bozzi, Simone Rubinacci, Olivier Delaneau, Simon Rasmussen, and Anna-Sapfo Malaspinas. 2023. “Mapache: A Flexible Pipeline to Map Ancient DNA.” Bioinformatics , 2023. https://doi.org/10.1093/bioinformatics/btad028.
